@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name = "algo-ml-kem-768"
+version = "0.1.0"
+defaultTargets = ["MLKEM"]
+
+[[lean_lib]]
+name = "MLKEM"
+srcDir = "lean"
+roots = ["MLKEM"]
+globs = ["MLKEMTablesX", "MLKEMTablesA", "MLKEMKeccakConsts", "MLKEMKeccak", "MLKEMConsts", "MLKEMArith", "MLKEM"]
+
+[[lean_exe]]
+name = "mlkem-cli"
+srcDir = "lean"
+root = "MLKEMMain"
