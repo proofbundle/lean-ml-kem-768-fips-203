@@ -11,6 +11,7 @@ const imp = m => import(pathToFileURL(path.join(pb, m)).href);
 const { mldsaVerify } = await imp('crypto/mldsa.mjs');
 const { verifyFips } = await imp('crypto/slh-dsa.mjs');
 const { blake3 } = await imp('crypto/blake3.mjs');
+const H = await imp('crypto/hybrids.mjs'), E = await imp('crypto/ed25519.mjs');
 const hex = b => Buffer.from(b).toString('hex'), unhex = s => new Uint8Array(Buffer.from(s, 'hex'));
 const man = fs.readFileSync(path.join(root, 'MANIFEST.tsv'));
 let bad = 0, n = 0;
@@ -23,5 +24,10 @@ const ed = crypto.verify(null, man, crypto.createPublicKey(S('signer-ed25519.pub
 const pub = JSON.parse(S('signer-pq.public.json'));
 const ml = mldsaVerify(unhex(pub.mldsa65_pk), new Uint8Array(man), new Uint8Array(S('MANIFEST.tsv.mldsa65.sig')), 'ML-DSA-65');
 const slh = verifyFips(new Uint8Array(S('MANIFEST.tsv.slhdsa128f.sig')), new Uint8Array(man), unhex(pub.slh128f_pk));
-console.log(`files ${n}, hash mismatches ${bad}; Ed25519 ${ed ? 'valid' : 'INVALID'}; ML-DSA-65 ${ml ? 'valid' : 'INVALID'}; SLH-DSA-SHA2-128f ${slh ? 'valid' : 'INVALID'}`);
-process.exit(bad || !ed || !ml || !slh ? 1 : 0);
+// composite: one object, every component must verify, signed over a labeled message so no component stands alone
+const label = new TextEncoder().encode('pb-hybrid-sig-1|ed25519+ml-dsa-65+slh-dsa-sha2-128f|');
+const edpk = new Uint8Array(crypto.createPublicKey(S('signer-ed25519.pub.pem')).export({ format: 'der', type: 'spki' }).subarray(-32));
+const parts = [{ verify: (s, m) => E.verify(s, m, edpk) }, { verify: (s, m) => mldsaVerify(unhex(pub.mldsa65_pk), m, s, 'ML-DSA-65') }, { verify: (s, m) => verifyFips(s, m, unhex(pub.slh128f_pk)) }];
+const hy = H.sigVerify(parts, new Uint8Array([...label, ...man]), new Uint8Array(S('manifest.tsv.hybrid.sig')));
+console.log(`files ${n}, hash mismatches ${bad}; Ed25519 ${ed ? 'valid' : 'INVALID'}; ML-DSA-65 ${ml ? 'valid' : 'INVALID'}; SLH-DSA-SHA2-128f ${slh ? 'valid' : 'INVALID'}; composite ${hy ? 'valid' : 'INVALID'}`);
+process.exit(bad || !ed || !ml || !slh || !hy ? 1 : 0);
