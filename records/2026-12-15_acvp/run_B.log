@@ -1,0 +1,37 @@
+PASS  decaps tc86 (valid decapsulation)  66.39s
+PASS  decaps tc87 (modified ciphertext)  69.79s
+PASS  decaps tc88 (valid decapsulation)  67.48s
+PASS  decaps tc89 (valid decapsulation)  66.09s
+PASS  decaps tc90 (modified ciphertext)  66.50s
+PASS  decaps tc91 (modified ciphertext)  68.47s
+PASS  decaps tc92 (valid decapsulation)  66.32s
+PASS  decaps tc93 (modified ciphertext)  66.51s
+PASS  decaps tc94 (valid decapsulation)  69.53s
+PASS  decaps tc95 (modified ciphertext)  65.81s
+TOTAL 10  PASS 10  FAIL 0
+PASS  encaps tc26  67.87s
+PASS  encaps tc27  66.66s
+PASS  encaps tc28  65.59s
+PASS  encaps tc29  65.36s
+PASS  encaps tc30  65.60s
+PASS  encaps tc31  65.58s
+PASS  encaps tc32  65.40s
+PASS  encaps tc33  65.58s
+PASS  encaps tc34  65.32s
+PASS  encaps tc35  65.47s
+PASS  encaps tc36  65.40s
+PASS  encaps tc37  64.71s
+PASS  encaps tc38  64.93s
+PASS  encaps tc39  65.26s
+PASS  encaps tc40  65.33s
+PASS  encaps tc41  64.88s
+PASS  encaps tc42  65.64s
+PASS  encaps tc43  64.63s
+PASS  encaps tc44  63.90s
+PASS  encaps tc45  64.57s
+PASS  encaps tc46  64.78s
+PASS  encaps tc47  64.97s
+PASS  encaps tc48  65.46s
+PASS  encaps tc49  64.88s
+PASS  encaps tc50  64.53s
+TOTAL 25  PASS 25  FAIL 0

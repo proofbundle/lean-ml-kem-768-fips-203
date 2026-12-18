@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-or-later
+-- SPDX-License-Identifier: Apache-2.0 OR MIT
 import MLKEMTablesX
 import MLKEMTablesA
 import MLKEMKeccakConsts
@@ -10,7 +10,7 @@ byte-table lookups (`ByteTables.TX`/`TA`, 8 lookups per lane), complement is `ma
 rotation is shift/add. The state is a structure of 25 lanes `aXY` = A[x, y] (FIPS 202 §3.1.2,
 lane index x + 5y in the byte string). The 24 rounds are run by an iterator parametrized over an
 abstract round function so that its unfolding lemmas never force the kernel to expand a round on a
-symbolic state (docs/LEAN_GATE_CONVENTIONS.md rule 5). No pattern arm is a catch-all over several
+symbolic state. No pattern arm is a catch-all over several
 constructor shapes.
 -/
 

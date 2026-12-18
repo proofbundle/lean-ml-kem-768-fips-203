@@ -1,0 +1,48 @@
+PASS  ekCheck tc136 (noisy linear system values too large)  0.01s
+PASS  ekCheck tc137 (noisy linear system values too large)  0.00s
+PASS  ekCheck tc138 (noisy linear system values too large)  0.00s
+PASS  ekCheck tc139 (valid encapsulation key)  0.00s
+PASS  ekCheck tc140 (noisy linear system values too large)  0.00s
+PASS  ekCheck tc141 (noisy linear system values too large)  0.00s
+PASS  ekCheck tc142 (valid encapsulation key)  0.00s
+PASS  ekCheck tc143 (valid encapsulation key)  0.00s
+PASS  ekCheck tc144 (valid encapsulation key)  0.00s
+PASS  ekCheck tc145 (valid encapsulation key)  0.00s
+TOTAL 10  PASS 10  FAIL 0
+PASS  dkCheck tc126 (modified H)  3.87s
+PASS  dkCheck tc127 (valid decapsulation key)  3.63s
+PASS  dkCheck tc128 (modified H)  3.65s
+PASS  dkCheck tc129 (modified H)  3.68s
+PASS  dkCheck tc130 (modified H)  4.12s
+PASS  dkCheck tc131 (valid decapsulation key)  3.76s
+PASS  dkCheck tc132 (valid decapsulation key)  3.70s
+PASS  dkCheck tc133 (valid decapsulation key)  3.77s
+PASS  dkCheck tc134 (modified H)  3.66s
+PASS  dkCheck tc135 (valid decapsulation key)  3.65s
+TOTAL 10  PASS 10  FAIL 0
+PASS  keyGen tc26  66.94s
+PASS  keyGen tc27  67.00s
+PASS  keyGen tc28  66.83s
+PASS  keyGen tc29  66.73s
+PASS  keyGen tc30  66.08s
+PASS  keyGen tc31  67.55s
+PASS  keyGen tc32  68.19s
+PASS  keyGen tc33  65.96s
+PASS  keyGen tc34  66.04s
+PASS  keyGen tc35  66.23s
+PASS  keyGen tc36  65.81s
+PASS  keyGen tc37  66.14s
+PASS  keyGen tc38  65.65s
+PASS  keyGen tc39  65.69s
+PASS  keyGen tc40  64.94s
+PASS  keyGen tc41  64.60s
+PASS  keyGen tc42  63.98s
+PASS  keyGen tc43  65.41s
+PASS  keyGen tc44  63.88s
+PASS  keyGen tc45  65.21s
+PASS  keyGen tc46  64.19s
+PASS  keyGen tc47  63.85s
+PASS  keyGen tc48  64.66s
+PASS  keyGen tc49  64.12s
+PASS  keyGen tc50  63.73s
+TOTAL 25  PASS 25  FAIL 0

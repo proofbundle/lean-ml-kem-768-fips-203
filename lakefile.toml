@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: Apache-2.0 OR MIT
 name = "algo-ml-kem-768"
 version = "0.1.0"
 defaultTargets = ["MLKEM"]
@@ -10,6 +10,6 @@ roots = ["MLKEM"]
 globs = ["MLKEMTablesX", "MLKEMTablesA", "MLKEMKeccakConsts", "MLKEMKeccak", "MLKEMConsts", "MLKEMArith", "MLKEM"]
 
 [[lean_exe]]
-name = "mlkem-cli"
+name = "evalharness"
 srcDir = "lean"
-root = "MLKEMMain"
+root = "EvalHarness"
